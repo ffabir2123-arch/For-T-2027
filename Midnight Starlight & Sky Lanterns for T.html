@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year 2027, T! ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-glow: #ffd27f;
+            --amber-warm: #ff9d3b;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at top right, #2e1d5c 0%, #161038 42%, #0a0924 75%, #040412 100%);
+            color: #f8f4ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Background Canvas for Stars, Shooting Stars, Lanterns & Sparkles */
+        #sky-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glowing Crescent Moon */
+        .crescent-moon {
+            position: fixed;
+            top: 6vh;
+            right: 7vw;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            box-shadow: inset -18px -10px 0 0 #fff5d6, 0 0 38px rgba(255, 232, 166, 0.55), 0 0 80px rgba(255, 210, 127, 0.28);
+            transform: rotate(-18deg);
+            z-index: 2;
+            pointer-events: none;
+            animation: moonBreath 6s ease-in-out infinite;
+        }
+
+        @media (min-width: 640px) {
+            .crescent-moon {
+                width: 96px;
+                height: 96px;
+                box-shadow: inset -24px -13px 0 0 #fff5d6, 0 0 48px rgba(255, 232, 166, 0.6), 0 0 110px rgba(255, 210, 127, 0.32);
+            }
+        }
+
+        @keyframes moonBreath {
+            0%, 100% { transform: rotate(-18deg) scale(1); opacity: 0.92; }
+            50% { transform: rotate(-16deg) scale(1.04); opacity: 1; }
+        }
+
+        /* Soft Ambient Horizon Glow */
+        .horizon-glow {
+            position: fixed;
+            bottom: -15vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120vw;
+            height: 45vh;
+            background: radial-gradient(ellipse at center, rgba(255, 166, 77, 0.18) 0%, rgba(114, 61, 148, 0.14) 40%, transparent 75%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glowing Initial Lantern Button */
+        .lantern-trigger {
+            position: relative;
+            width: 112px;
+            height: 140px;
+            background: linear-gradient(180deg, rgba(255, 240, 190, 0.96) 0%, rgba(255, 194, 92, 0.94) 55%, rgba(235, 118, 40, 0.92) 100%);
+            border-radius: 42% 42% 28% 28% / 38% 38% 30% 30%;
+            box-shadow:
+                0 0 35px rgba(255, 185, 76, 0.7),
+                0 0 75px rgba(255, 140, 40, 0.45),
+                inset 0 -18px 25px rgba(255, 248, 214, 0.9),
+                inset 0 10px 20px rgba(194, 78, 12, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            animation: lanternHover 3.6s ease-in-out infinite;
+            border: 1px solid rgba(255, 246, 210, 0.7);
+        }
+
+        .lantern-trigger::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            width: 44px;
+            height: 8px;
+            background: rgba(120, 62, 22, 0.75);
+            border-radius: 4px;
+        }
+
+        .lantern-trigger::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 34px;
+            height: 6px;
+            background: rgba(110, 54, 16, 0.85);
+            border-radius: 3px;
+            box-shadow: 0 12px 24px rgba(255, 200, 90, 0.8);
+        }
+
+        .lantern-trigger:hover {
+            transform: scale(1.08) translateY(-6px);
+            box-shadow:
+                0 0 50px rgba(255, 205, 100, 0.9),
+                0 0 110px rgba(255, 145, 45, 0.6),
+                inset 0 -18px 25px rgba(255, 250, 225, 0.95);
+        }
+
+        .lantern-trigger:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes lanternHover {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        /* Midnight Glassmorphism Card */
+        .midnight-card {
+            background: linear-gradient(155deg, rgba(25, 18, 56, 0.62) 0%, rgba(13, 10, 34, 0.72) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 224, 155, 0.28);
+            box-shadow:
+                0 28px 65px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(255, 190, 95, 0.12),
+                inset 0 1px 0 rgba(255, 240, 200, 0.25);
+            border-radius: 28px;
+        }
+
+        /* Warm Golden Shimmer Heading */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #fff6d9 0%, #ffd27f 30%, #ffffff 50%, #ffbe63 75%, #fff6d9 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerFlow 6s linear infinite;
+            filter: drop-shadow(0 2px 14px rgba(255, 196, 84, 0.35));
+        }
+
+        @keyframes shimmerFlow {
+            to { background-position: 200% center; }
+        }
+
+        /* Paragraph Soft Fade-and-Rise Animation */
+        .reveal-line {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Button Glow */
+        .wish-btn {
+            background: linear-gradient(135deg, #ffe29f 0%, #ffa94d 50%, #ff8a3d 100%);
+            color: #241136;
+            box-shadow: 0 10px 30px rgba(255, 169, 77, 0.38), 0 0 18px rgba(255, 224, 155, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .wish-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 36px rgba(255, 169, 77, 0.55), 0 0 26px rgba(255, 224, 155, 0.5);
+        }
+
+        .wish-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center min-h-screen">
+
+    <!-- Canvas for Twinkling Stars, Shooting Stars, Sky Lanterns & Sparkles -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Glowing Crescent Moon & Horizon Glow -->
+    <div class="crescent-moon" aria-hidden="true"></div>
+    <div class="horizon-glow" aria-hidden="true"></div>
+
+    <!-- Main Interactive Layer -->
+    <main class="relative z-10 w-full min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:px-6">
+
+        <!-- 1. INITIAL MINIMAL LANTERN SCREEN -->
+        <section id="intro-screen" class="flex flex-col items-center justify-center text-center transition-all duration-700">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-amber-200/80 mb-8 font-medium">
+                A WISH FOR YOU &bull; 2027
+            </p>
+
+            <!-- Glowing Lantern Button -->
+            <button id="light-lantern-btn" type="button" class="lantern-trigger mb-9 focus:outline-none" aria-label="Light up 2027 lantern">
+                <span class="text-3xl mb-0.5 drop-shadow">🏮</span>
+                <span class="text-[11px] font-bold tracking-wider uppercase text-amber-950/90">Tap</span>
+            </button>
+
+            <h1 class="font-script text-3xl sm:text-5xl text-amber-100 mb-3 drop-shadow-[0_2px_16px_rgba(255,198,105,0.45)] px-2">
+                For T ✨ Tap to light up 2027
+            </h1>
+
+            <p class="text-xs sm:text-sm text-indigo-200/75 tracking-wide">
+                Click the glowing lantern to release a sky full of wishes
+            </p>
+        </section>
+
+        <!-- 2. MIDNIGHT GLASSMORPHISM CARD -->
+        <section id="card-screen" class="hidden w-full max-w-2xl mx-auto opacity-0 translate-y-6 transition-all duration-1000 ease-out">
+            <div class="midnight-card p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+                <!-- Soft Corner Ambient Lights -->
+                <div class="absolute -top-20 -right-20 w-48 h-48 bg-amber-300/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-purple-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Header Badge -->
+                <div class="reveal-line inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-200/10 border border-amber-200/25 text-xs sm:text-sm text-amber-100 mb-5">
+                    <span>🌙</span>
+                    <span class="tracking-wider uppercase font-semibold">Starlight Wish &bull; 2027</span>
+                    <span>✨</span>
+                </div>
+
+                <!-- Main Heading (Exact Text) -->
+                <h1 class="reveal-line font-script gold-shimmer text-4xl sm:text-5xl md:text-6xl leading-tight mb-5 pb-1">
+                    Happy New Year, T! ✨🎀
+                </h1>
+
+                <!-- Ornamental Divider -->
+                <div class="reveal-line flex items-center justify-center gap-3 mb-7">
+                    <div class="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-amber-200/60"></div>
+                    <span class="text-amber-200 text-sm">🏮</span>
+                    <div class="h-px w-14 sm:w-24 bg-gradient-to-l from-transparent to-amber-200/60"></div>
+                </div>
+
+                <!-- Heartfelt Banglish Message (Exact Text) -->
+                <div class="space-y-5 sm:space-y-6 text-left sm:text-center text-indigo-50/95 text-[15px] sm:text-[17px] leading-relaxed font-medium">
+                    <p class="reveal-line text-center font-serif-elegant italic text-lg sm:text-xl text-amber-100/95">
+                        Undoubtedly, my favourite person! 🦋✨
+                    </p>
+
+                    <p class="reveal-line">
+                        Thanks for making my year so beautiful. 🌷 Etogula ups and downs, eto jhogra, maan-obhiman, eto kichur poreo je tumi ekhono amar sathe acho, eta bhablei mon ta kemon jeno bhalo hoye jay. 🤍😌
+                    </p>
+
+                    <p class="reveal-line">
+                        I'm genuinely so glad that you came into my life. 💗 Tumi amar life-e eshe onek kichu shundor kore diyecho, hoyto tumi nijeo bujhba na kottota. Tomar sathe kotha na bolle din ta kemon jeno incomplete lage. Mone hoy kichu ekta missing, kichu ekta nei. 🫠💕
+                    </p>
+
+                    <p class="reveal-line">
+                        You are amazing, and I'm genuinely grateful to have you in my life. 🫶🏻 Ami chai ei notun bochoreo tumi evabei amar sathe theko, evabei hasho, bhalo theko, ar tomar ei beautiful self-ta niye shobshomoy emoni theko. 🌸
+                    </p>
+
+                    <p class="reveal-line">
+                        I hope this year brings you endless happiness, countless reasons to smile, and everything your heart wishes for. You deserve all the beautiful things life has to offer. 🌻💫
+                    </p>
+
+                    <p class="reveal-line text-center font-semibold text-base sm:text-lg text-amber-200 pt-2 drop-shadow-sm">
+                        Cholo, amader golpo ta aro shundor kore tuli, aro onek memories banai!! 💌💝
+                    </p>
+                </div>
+
+                <!-- Bottom Wish Lantern Action -->
+                <div class="reveal-line mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <button id="release-wish-btn" type="button" class="wish-btn w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-sm sm:text-base tracking-wide cursor-pointer border border-amber-100/70">
+                        Release a Wish Lantern 🏮
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById('sky-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const introScreen = document.getElementById('intro-screen');
+            const cardScreen = document.getElementById('card-screen');
+            const lightLanternBtn = document.getElementById('light-lantern-btn');
+            const releaseWishBtn = document.getElementById('release-wish-btn');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            let hasOpened = false;
+
+            const stars = [];
+            const shootingStars = [];
+            const lanterns = [];
+            const sparkles = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+
+            // Create twinkling background stars
+            function initStars() {
+                stars.length = 0;
+                const count = Math.min(130, Math.floor((width * height) / 9500));
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 1.6 + 0.4,
+                        alpha: Math.random() * 0.8 + 0.2,
+                        speed: Math.random() * 0.015 + 0.005,
+                        dir: Math.random() > 0.5 ? 1 : -1
+                    });
+                }
+            }
+
+            // Spawn a floating warm golden sky lantern
+            function spawnLantern(options = {}) {
+                const size = options.size || (Math.random() * 18 + 14);
+                lanterns.push({
+                    x: options.x !== undefined ? options.x : Math.random() * width,
+                    y: options.y !== undefined ? options.y : height + size * 2,
+                    w: size,
+                    h: size * 1.32,
+                    vy: -(Math.random() * 0.9 + (options.boost ? 1.5 : 0.45)),
+                    swayAmp: Math.random() * 18 + 10,
+                    swayFreq: Math.random() * 0.015 + 0.008,
+                    swayOffset: Math.random() * Math.PI * 2,
+                    alpha: Math.random() * 0.25 + 0.72,
+                    flickerPhase: Math.random() * Math.PI * 2,
+                    time: 0
+                });
+            }
+
+            // Spawn a gentle shooting star
+            function spawnShootingStar() {
+                shootingStars.push({
+                    x: Math.random() * width * 0.75,
+                    y: Math.random() * height * 0.35,
+                    len: Math.random() * 90 + 60,
+                    speed: Math.random() * 7 + 9,
+                    angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
+                    alpha: 1
+                });
+            }
+
+            // Spawn golden sparkles burst
+            function spawnSparkles(x, y, count = 28) {
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 4.5 + 1.2;
+                    sparkles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1.2,
+                        r: Math.random() * 2.6 + 1,
+                        alpha: 1,
+                        decay: Math.random() * 0.018 + 0.012,
+                        color: Math.random() > 0.3 ? '#ffe082' : '#fff7d6'
+                    });
+                }
+            }
+
+            // Seed initial ambient sky lanterns
+            function seedInitialLanterns() {
+                for (let i = 0; i < 8; i++) {
+                    spawnLantern({
+                        x: Math.random() * width,
+                        y: Math.random() * height
+                    });
+                }
+            }
+
+            // Draw a single glowing sky lantern
+            function drawLantern(l) {
+                l.time += 1;
+                l.y += l.vy;
+                const drawX = l.x + Math.sin(l.time * l.swayFreq + l.swayOffset) * l.swayAmp;
+                const flicker = 0.88 + Math.sin(l.time * 0.14 + l.flickerPhase) * 0.12;
+
+                // Fade softly near top edge
+                const topFade = l.y < 140 ? Math.max(0, l.y / 140) : 1;
+                const alpha = l.alpha * topFade;
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.translate(drawX, l.y);
+
+                // Outer golden aura
+                const glowRadius = l.w * 2.1;
+                const aura = ctx.createRadialGradient(0, 0, l.w * 0.1, 0, 0, glowRadius);
+                aura.addColorStop(0, `rgba(255, 224, 130, ${0.42 * flicker})`);
+                aura.addColorStop(0.5, `rgba(255, 148, 48, ${0.18 * flicker})`);
+                aura.addColorStop(1, 'rgba(255, 120, 20, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, 0, glowRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Lantern paper body
+                const bodyGrad = ctx.createLinearGradient(0, -l.h / 2, 0, l.h / 2);
+                bodyGrad.addColorStop(0, '#ff8f3a');
+                bodyGrad.addColorStop(0.55, '#ffc857');
+                bodyGrad.addColorStop(1, '#fff3b0');
+
+                ctx.fillStyle = bodyGrad;
+                ctx.beginPath();
+                ctx.moveTo(-l.w * 0.42, -l.h * 0.46);
+                ctx.quadraticCurveTo(-l.w * 0.62, 0, -l.w * 0.34, l.h * 0.48);
+                ctx.lineTo(l.w * 0.34, l.h * 0.48);
+                ctx.quadraticCurveTo(l.w * 0.62, 0, l.w * 0.42, -l.h * 0.46);
+                ctx.closePath();
+                ctx.fill();
+
+                // Inner bright candle flame dot
+                ctx.fillStyle = `rgba(255, 255, 240, ${0.95 * flicker})`;
+                ctx.beginPath();
+                ctx.arc(0, l.h * 0.34, l.w * 0.16, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Main animation loop
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Twinkling stars
+                for (const s of stars) {
+                    s.alpha += s.speed * s.dir;
+                    if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+                    if (s.alpha <= 0.18) { s.alpha = 0.18; s.dir = 1; }
+                    ctx.save();
+                    ctx.globalAlpha = s.alpha;
+                    ctx.fillStyle = '#fff9e6';
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Shooting stars
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    const endX = ss.x - Math.cos(ss.angle) * ss.len;
+                    const endY = ss.y - Math.sin(ss.angle) * ss.len;
+
+                    ctx.save();
+                    ctx.globalAlpha = ss.alpha;
+                    const grad = ctx.createLinearGradient(ss.x, ss.y, endX, endY);
+                    grad.addColorStop(0, 'rgba(255, 248, 220, 1)');
+                    grad.addColorStop(1, 'rgba(255, 220, 140, 0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(endX, endY);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ss.x += Math.cos(ss.angle) * ss.speed;
+                    ss.y += Math.sin(ss.angle) * ss.speed;
+                    ss.alpha -= 0.022;
+
+                    if (ss.alpha <= 0) shootingStars.splice(i, 1);
+                }
+
+                // Random subtle shooting star
+                if (Math.random() < 0.0045) {
+                    spawnShootingStar();
+                }
+
+                // Floating sky lanterns
+                for (let i = lanterns.length - 1; i >= 0; i--) {
+                    const l = lanterns[i];
+                    drawLantern(l);
+                    if (l.y < -l.h * 2) {
+                        lanterns.splice(i, 1);
+                    }
+                }
+
+                // Keep ambient lanterns softly replenished
+                if (lanterns.length < 10 && Math.random() < 0.03) {
+                    spawnLantern();
+                }
+
+                // Golden sparkles
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const p = sparkles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.04;
+                    p.vx *= 0.98;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        sparkles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#ffd27f';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            // Reveal the card & launch a wave of lanterns
+            function openGiftCard() {
+                if (hasOpened) return;
+                hasOpened = true;
+
+                // Sparkles at button center
+                const rect = lightLanternBtn.getBoundingClientRect();
+                spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+
+                // Launch wave of warm glowing lanterns
+                for (let i = 0; i < 16; i++) {
+                    setTimeout(() => {
+                        spawnLantern({
+                            x: width * (0.06 + Math.random() * 0.88),
+                            y: height + 30 + Math.random() * 80,
+                            size: Math.random() * 20 + 16,
+                            boost: true
+                        });
+                    }, i * 110);
+                }
+
+                // Transition from intro screen to card
+                introScreen.style.opacity = '0';
+                introScreen.style.transform = 'scale(0.92) translateY(-18px)';
+
+                setTimeout(() => {
+                    introScreen.classList.add('hidden');
+                    cardScreen.classList.remove('hidden');
+                    void cardScreen.offsetWidth;
+                    cardScreen.classList.remove('opacity-0', 'translate-y-6');
+                    cardScreen.classList.add('opacity-100', 'translate-y-0');
+
+                    const lines = cardScreen.querySelectorAll('.reveal-line');
+                    lines.forEach((line, idx) => {
+                        setTimeout(() => {
+                            line.classList.add('visible');
+                        }, 200 + idx * 320);
+                    });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 650);
+            }
+
+            // Wish button spawns more glowing lanterns & sparkles
+            function releaseWishLanterns() {
+                const rect = releaseWishBtn.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                spawnSparkles(cx, cy, 45);
+
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        spawnLantern({
+                            x: Math.max(24, Math.min(width - 24, cx + (Math.random() - 0.5) * width * 0.75)),
+                            y: height + 20,
+                            size: Math.random() * 22 + 16,
+                            boost: true
+                        });
+                    }, i * 120);
+                }
+                spawnShootingStar();
+            }
+
+            // Event Listeners
+            lightLanternBtn.addEventListener('click', openGiftCard);
+            releaseWishBtn.addEventListener('click', releaseWishLanterns);
+
+            // Init
+            initStars();
+            seedInitialLanterns();
+            animate();
+        })();
+    </script>
+</body>
+</html>
